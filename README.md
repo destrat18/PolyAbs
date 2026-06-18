@@ -18,6 +18,41 @@ CAV 2026 artifact evaluation: [https://doi.org/10.5281/zenodo.19764229](https://
 
 
 ---
+## Installation
+
+PolyAbs can be set up either from the repository's Dockerfile or in a local Python virtual environment.
+
+### Option 1: Docker
+
+Build the image from the provided Dockerfile:
+
+```bash
+docker build -t polyabs:latest .
+```
+
+Then start a shell in the container with the repository mounted in `/workspace`:
+
+```bash
+docker run --rm -it -u "$(id -u):$(id -g)" -e HOME=/home/vscode -v "$PWD":/workspace -w /workspace polyabs:latest bash
+```
+
+Inside the container, run the interpreter commands shown below.
+
+### Option 2: Local `.venv`
+
+Create and activate a virtual environment in the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+On Debian/Ubuntu, `python3 -m venv` requires the `python3-venv` package.
+
+
+---
 ## Writing a Program
 
 Programs are written in a simple NRA (Nonlinear Real Arithmetic) language. The grammar is defined in [`grammar.lark`](grammar.lark).
@@ -54,22 +89,13 @@ Conditions support `<`, `<=`, `==`, `!=`, `>=`, `>`, `&&`, `||`, and arbitrary p
 
 ## Running PolyAbs
 
-> **VM users — before running any command:** open a terminal (look for the Terminal icon
-> on the desktop or taskbar, or press **Ctrl+Alt+T**), then run:
->
-> ```bash
-> cd ~/Desktop/artifact
-> source .venv/bin/activate
-> ```
->
-> Your prompt will show `(.venv)` once the environment is active. Repeat this every time
-> you open a new terminal.
+After installing via Docker or `.venv`, run the interpreter from the repository root:
 
-```
+```bash
 python main.py interpret -i <program.txt> -c <config.ini> [-o <output_dir>]
 ```
 
-Runs the two-phase abstract interpreter and checks all assertions. Results are written to `<output_dir>/expr_<name>_<timestamp>/`:
+This runs the two-phase abstract interpreter and checks all assertions. Results are written to `<output_dir>/expr_<name>_<timestamp>/`:
 
 | File | Content |
 |---|---|
@@ -105,13 +131,22 @@ assert({[[-20,-4]],[[4,20]]})
 
 **Run:**
 
+From the repository root after activating your local `.venv`:
+
 ```bash
-cd ~/Desktop/artifact
 source .venv/bin/activate
 python main.py interpret -i benchmarks/motivation/motivation.txt \
                          -c benchmarks/motivation/config.server.ini \
                          -o ./out
 ```
+
+Or, with Docker:
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/home/vscode -v "$PWD":/workspace -w /workspace polyabs:latest bash -lc 'python main.py interpret -i benchmarks/motivation/motivation.txt -c benchmarks/motivation/config.server.ini -o /tmp/out'
+```
+
+The command above was verified during this update. It exited with `0`, wrote its results to `/tmp/out/expr_motivation_2026_06_18__08_59_20/`, and produced `assertion_10.csv` with both reachable boxes marked `inside`.
 
 **`assertion_10.csv`** (all program states satisfy the assertion):
 
