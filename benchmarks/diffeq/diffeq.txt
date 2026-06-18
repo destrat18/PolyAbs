@@ -1,0 +1,31 @@
+// Program name: diffeq
+// DiffEq: Forward Euler method for differential equation solver
+// Source: Chapter 5, Time Separation of Events: Cyclic Systems
+
+@vars   [x, y, u, dx, a, x1, u1, y1]
+@bounds [[-10, 10], [-10, 10], [-10, 10], [0, 10], [-10, 10], [-10, 10], [-10, 10], [-10, 10]]
+@init   {[[0, 1], [1, 1], [1, 1], [0.2, 0.2], [2, 2], [-10, 10], [-10, 10], [-10, 10]]}
+
+while (x < a) {
+    x1 = x1 + dx
+
+    // u1 = u - 3 * dx * ((u * x) + y)
+    u1 = u
+    u1 = u1 * x        // u * x
+    u1 = u1 + y        // (u * x) + y
+    u1 = u1 * dx       // dx * ((u * x) + y)
+    u1 = u1 * 3        // 3 * dx * ((u * x) + y)
+    u1 = u - u1        // u - 3 * dx * ((u * x) + y)
+
+    // y1 = y + u * dx
+    y1 = u
+    y1 = y1 * dx       // u * dx
+    y1 = y + y1        // y + u * dx
+
+    x = x1
+    u = u1
+    y = y1
+}
+
+// y > -2  and y < 2
+assert({[[-10, 10], [-2, 2], [-10, 10], [-10, 10], [-10, 10], [-10, 10], [-10, 10], [-10, 10]]})

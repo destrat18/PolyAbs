@@ -1,0 +1,22 @@
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccccc}
+\toprule
+Program & \multicolumn{1}{c}{Astrée} & \multicolumn{4}{c}{\toolname} & \multicolumn{1}{c}{MOPSA} & \multicolumn{1}{c}{Frama-C} \\
+ & \multicolumn{1}{c}{(s)} & \multicolumn{1}{c}{Phase1} & \multicolumn{1}{c}{Phase2} & \multicolumn{1}{c}{Total} & \multicolumn{1}{c}{\#Boxes} & \multicolumn{1}{c}{(s)} & \multicolumn{1}{c}{(s)} \\
+\midrule
+circle & 2.1 & 22.13 & 12.18 & 34.31 & 675 & 0.01 & 0.44 \\
+circle-if & 1.83 & 59.47 & 1851.68 & 1911.15 & 245920 & 0.01 & 0.27 \\
+hyperbola & 1.86 & 21.45 & 0 & 21.45 & 169 & 0.01 & 0.27 \\
+hyperbola-if & 1.79 & 112.98 & 1128.96 & 1241.94 & 131629 & 0.01 & 0.25 \\
+motivation & 1.86 & 5.76 & 25.81 & 31.57 & 3075 & 0.01 & 0.26 \\
+motivation-pos & 1.73 & 3.32 & 0 & 3.32 & 386 & 0.01 & 0.27 \\
+freire1 & 1.79 & 3.23 & 14.1 & 17.34 & 1218 & 0.02 & 0.29 \\
+sqrt & 1.88 & 20.69 & 0 & 20.69 & 415 & 0.21 & 0.31 \\
+exponential-decay & 1.85 & 115.34 & 566.95 & 682.29 & 16222 & 1.31 & 0.28 \\
+simple-harmonic-oscillator & 1.89 & 1738.63 & 4345.37 & 6084 & 22205 & 11.88 & 0.35 \\
+van-der-pol-oscillator & 1.66 & 1937.71 & 6139.06 & 8076.77 & 40030 & 1354.64 & 0.43 \\
+diffeq & 1.89 & 295.16 & 2481.5 & 2776.67 & 48984 & 148.82 & 0.47 \\
+dijkstra & 1.93 & 54.57 & 605.95 & 660.52 & 112329 & 1.73 & 0.24 \\
+hard & 1.71 & 34.72 & 846.4 & 881.12 & 374098 & 0.37 & 0.38 \\
+\bottomrule
+\end{tabular}

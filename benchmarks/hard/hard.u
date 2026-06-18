@@ -1,0 +1,73 @@
+real N;
+real D;
+real r;
+real ds;
+real p;
+real q;
+
+// global bounds (@bounds)
+assume(N >= 0);
+assume(N <= 10);
+assume(D >= 0);
+assume(D <= 10);
+assume(r >= -10);
+assume(r <= 10);
+assume(ds >= -10);
+assume(ds <= 10);
+assume(p >= -10);
+assume(p <= 10);
+assume(q >= -10);
+assume(q <= 10);
+
+// initial bounds (@init)
+assume(N >= 0);
+assume(N <= 10);
+assume(D >= 0);
+assume(D <= 10);
+assume(r >= -10);
+assume(r <= 10);
+assume(ds >= -10);
+assume(ds <= 10);
+assume(p >= 1);
+assume(p <= 1);
+assume(q >= 0);
+assume(q <= 0);
+
+r = N;
+assume(r >= -10);
+assume(r <= 10);
+ds = D;
+assume(ds >= -10);
+assume(ds <= 10);
+p = 1;
+assume(p >= -10);
+assume(p <= 10);
+q = 0;
+assume(q >= -10);
+assume(q <= 10);
+while (r >= ds) {
+  ds = (2 * ds);
+  assume(ds >= -10);
+  assume(ds <= 10);
+  p = (2 * p);
+  assume(p >= -10);
+  assume(p <= 10);
+}
+while ((p > 1) || (p < 1)) {
+  ds = (ds * 0.5);
+  assume(ds >= -10);
+  assume(ds <= 10);
+  p = (p * 0.5);
+  assume(p >= -10);
+  assume(p <= 10);
+  if (r >= ds) {
+    r = (r - ds);
+    assume(r >= -10);
+    assume(r <= 10);
+    q = (q + p);
+    assume(q >= -10);
+    assume(q <= 10);
+  }
+}
+
+print();

@@ -1,0 +1,47 @@
+real n;
+real a;
+real su;
+real t;
+
+// global bounds (@bounds)
+assume(n >= 0);
+assume(n <= 10);
+assume(a >= -10);
+assume(a <= 10);
+assume(su >= -10);
+assume(su <= 10);
+assume(t >= -10);
+assume(t <= 10);
+
+// initial bounds (@init)
+assume(n >= 0);
+assume(n <= 10);
+assume(a >= 0);
+assume(a <= 0);
+assume(su >= 1);
+assume(su <= 1);
+assume(t >= 1);
+assume(t <= 1);
+
+a = 0;
+assume(a >= -10);
+assume(a <= 10);
+su = 1;
+assume(su >= -10);
+assume(su <= 10);
+t = 1;
+assume(t >= -10);
+assume(t <= 10);
+while (su <= n) {
+  a = (a + 1);
+  assume(a >= -10);
+  assume(a <= 10);
+  t = (t + 2);
+  assume(t >= -10);
+  assume(t <= 10);
+  su = (su + t);
+  assume(su >= -10);
+  assume(su <= 10);
+}
+
+print();

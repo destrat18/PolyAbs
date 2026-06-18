@@ -1,0 +1,25 @@
+real x;
+real y;
+
+// global bounds (@bounds)
+assume(x >= -10);
+assume(x <= 10);
+assume(y >= -10);
+assume(y <= 10);
+
+// initial bounds (@init)
+assume(x >= -1);
+assume(x <= 1);
+assume(y >= -1);
+assume(y <= 1);
+
+while ((x * (x + (y * y))) < 25) {
+  x = (x + 1);
+  assume(x >= -10);
+  assume(x <= 10);
+  y = (y + 1);
+  assume(y >= -10);
+  assume(y <= 10);
+}
+
+print();

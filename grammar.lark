@@ -1,0 +1,106 @@
+// Lark grammar for NRA (Nonlinear Real Arithmetic) programs
+
+?start: program
+
+// Program structure: header then statements. New header supports @vars and @bounds and optional @init
+// Typical usage:
+//   @vars   [x, y]
+//   @bounds [[-10,10],[-5,5]]
+//   @init   { [[..],[..]], ... }
+program: vars_decl bounds_stmt init_stmt stmt*
+     | vars_decl bounds_stmt stmt*
+     | vars_decl init_stmt stmt*
+     | vars_decl stmt*
+     | init_stmt stmt*
+     | stmt*
+
+?stmt: assign_stmt
+     | while_stmt
+     | if_stmt
+     | assert_stmt
+     // header directives not allowed here (must be at top)
+
+// Variable list declaration with @-prefix using brackets: @vars [x, y, z]
+vars_decl: "@" "vars" "[" var_list "]"
+var_list: VARIABLE ("," VARIABLE)*
+
+// Global bounds declaration as a single box aligned with var order
+bounds_stmt: "@" "bounds" box
+
+// Initial state: a powerset of boxes describing initial abstract state
+// Example: @init { [[0,1],[2,3]], [[10,10],[0,5]] }
+init_stmt: "@" "init" powerset
+
+// Powerset literal: a set of boxes
+powerset: "{" [box ("," box)*] "}"        -> powerset_literal
+
+// Box literal: ordered list of intervals (aligned with variable order)
+// Example: [[1,2],[3,4]] corresponds to vars x,y
+box: "[" [interval ("," interval)*] "]"   -> box_literal
+
+assign_stmt: VARIABLE "=" expr
+
+while_stmt: "while" "(" condition ")" block
+
+// If with optional else branch and curly-brace blocks
+if_stmt: "if" "(" condition ")" block ["else" block]
+
+// Assertion statement that must hold at this program point
+assert_stmt: "assert" "(" condition ")"
+
+block: "{" stmt* "}"
+     | stmt
+
+?condition: nra_cond | powerset
+
+// Updated: Support conjunctions (&&) and disjunctions (||), but not mixed in the same condition
+comparison: nra_expr comp_op nra_expr
+cond_atom: comparison | "(" comparison ")" -> paren_comparison
+?nra_cond: cond_atom
+         | cond_atom (AND cond_atom)+   -> and_op
+         | cond_atom (OR cond_atom)+    -> or_op
+         | "(" nra_cond ")"
+
+comp_op: LT | LEQ | EQ | NEQ | GEQ | GT
+
+LT: "<"
+LEQ: "<="
+EQ: "=="
+NEQ: "!="
+GEQ: ">="
+GT: ">"
+AND: "&&"
+OR: "||"
+
+// Expressions on the right-hand side of assignments
+?expr: poly_expr
+     | interval               -> interval_const
+     | set_literal            -> set_const
+
+?poly_expr: poly_expr "+" poly_expr      -> add
+          | poly_expr "-" poly_expr      -> sub
+          | poly_expr "*" poly_expr      -> mul
+          | "(" poly_expr ")"
+          | VARIABLE                     -> var
+          | NUMBER                       -> num
+
+// Extend NRA expressions (used in guards) to include interval and set AST nodes
+?nra_expr: poly_expr
+         | interval
+         | set_literal
+
+// Interval literal like [1,2]
+interval: "[" NUMBER "," NUMBER "]"
+
+// Set literal with numbers or intervals, e.g., {1,2,3} or {[1,2],[3,4]}
+set_literal: "{" [set_element ("," set_element)*] "}"
+set_element: NUMBER                       -> num
+           | interval
+
+VARIABLE: /[a-zA-Z_][a-zA-Z0-9_]*/
+NUMBER: /-?[0-9]+(\.[0-9]+)?/ | /[+-]?inf/
+
+%import common.WS
+%import common.CPP_COMMENT
+%ignore WS
+%ignore CPP_COMMENT

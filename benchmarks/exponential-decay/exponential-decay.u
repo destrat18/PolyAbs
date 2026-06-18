@@ -1,0 +1,65 @@
+real x;
+real y;
+real dx;
+real a;
+real x1;
+real y1;
+real lam;
+
+// global bounds (@bounds)
+assume(x >= -10);
+assume(x <= 10);
+assume(y >= -10);
+assume(y <= 10);
+assume(dx >= 0);
+assume(dx <= 10);
+assume(a >= -10);
+assume(a <= 10);
+assume(x1 >= -10);
+assume(x1 <= 10);
+assume(y1 >= -10);
+assume(y1 <= 10);
+assume(lam >= -10);
+assume(lam <= 10);
+
+// initial bounds (@init)
+assume(x >= 0);
+assume(x <= 0);
+assume(y >= 1);
+assume(y <= 1);
+assume(dx >= 0.2);
+assume(dx <= 0.2);
+assume(a >= 2);
+assume(a <= 2);
+assume(x1 >= -10);
+assume(x1 <= 10);
+assume(y1 >= -10);
+assume(y1 <= 10);
+assume(lam >= -10);
+assume(lam <= 10);
+
+while (x < a) {
+  x1 = (x + dx);
+  assume(x1 >= -10);
+  assume(x1 <= 10);
+  y1 = lam;
+  assume(y1 >= -10);
+  assume(y1 <= 10);
+  y1 = (y1 * y);
+  assume(y1 >= -10);
+  assume(y1 <= 10);
+  y1 = (y1 * dx);
+  assume(y1 >= -10);
+  assume(y1 <= 10);
+  y1 = (y + y1);
+  assume(y1 >= -10);
+  assume(y1 <= 10);
+  x = x1;
+  assume(x >= -10);
+  assume(x <= 10);
+  y = y1;
+  assume(y >= -10);
+  assume(y <= 10);
+}
+
+print();

@@ -1,0 +1,24 @@
+real x;
+
+// global bounds (@bounds)
+assume(x >= 0);
+assume(x <= 20);
+
+// initial bounds (@init)
+assume(x >= 0);
+assume(x <= 1);
+
+while ((x * x) < 16) {
+  if (x >= 0) {
+    x = (x + 1);
+    assume(x >= 0);
+    assume(x <= 20);
+  }
+  else {
+    x = (x - 1);
+    assume(x >= 0);
+    assume(x <= 20);
+  }
+}
+
+print();

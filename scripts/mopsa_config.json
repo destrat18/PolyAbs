@@ -1,0 +1,29 @@
+{
+    "language": "universal",
+    "domain": {
+        "switch": [
+            // Iterators
+            "universal.iterators.program",
+            "universal.iterators.intraproc",
+            "universal.iterators.loops",
+            // Numeric abstraction
+            {
+                "product": [
+                    "universal.numeric.relational",
+                    {
+                        "nonrel": {
+                            "union": [
+                                "universal.numeric.values.intervals.integer",
+                                "universal.numeric.values.intervals.float",
+                                "universal.strings.powerset"
+                            ]
+                        }
+                    }
+                ],
+                "reductions": [
+                    "universal.numeric.reductions.intervals_rel"
+                ]
+            }
+        ]
+    }
+}

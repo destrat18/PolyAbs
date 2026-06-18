@@ -1,0 +1,65 @@
+real n;
+real p;
+real q;
+real r;
+real h;
+
+// global bounds (@bounds)
+assume(n >= 0);
+assume(n <= 10);
+assume(p >= -10);
+assume(p <= 10);
+assume(q >= -10);
+assume(q <= 10);
+assume(r >= -10);
+assume(r <= 10);
+assume(h >= -10);
+assume(h <= 10);
+
+// initial bounds (@init)
+assume(n >= 0);
+assume(n <= 10);
+assume(p >= 0);
+assume(p <= 0);
+assume(q >= 1);
+assume(q <= 1);
+assume(r >= -10);
+assume(r <= 10);
+assume(h >= -10);
+assume(h <= 10);
+
+p = 0;
+assume(p >= -10);
+assume(p <= 10);
+q = 1;
+assume(q >= -10);
+assume(q <= 10);
+r = n;
+assume(r >= -10);
+assume(r <= 10);
+while (q <= n) {
+  q = (4 * q);
+  assume(q >= -10);
+  assume(q <= 10);
+}
+while ((q > 1) || (q < 1)) {
+  q = (q * 0.25);
+  assume(q >= -10);
+  assume(q <= 10);
+  h = (p + q);
+  assume(h >= -10);
+  assume(h <= 10);
+  p = (p * 0.5);
+  assume(p >= -10);
+  assume(p <= 10);
+  if (r >= h) {
+    p = (p + q);
+    assume(p >= -10);
+    assume(p <= 10);
+    r = (r - h);
+    assume(r >= -10);
+    assume(r <= 10);
+  }
+}
+
+print();

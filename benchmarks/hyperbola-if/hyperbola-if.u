@@ -1,0 +1,29 @@
+real x;
+real y;
+
+// global bounds (@bounds)
+assume(x >= -20);
+assume(x <= 20);
+assume(y >= -20);
+assume(y <= 20);
+
+// initial bounds (@init)
+assume(x >= 1);
+assume(x <= 2);
+assume(y >= 1);
+assume(y <= 2);
+
+while ((x * y) < 16) {
+  if (x >= y) {
+    x = (x + 1);
+    assume(x >= -20);
+    assume(x <= 20);
+  }
+  else {
+    y = (y + 1);
+    assume(y >= -20);
+    assume(y <= 20);
+  }
+}
+
+print();

@@ -1,0 +1,36 @@
+real a;
+real x;
+real r;
+
+// global bounds (@bounds)
+assume(a >= 0.1);
+assume(a <= 10);
+assume(x >= -10);
+assume(x <= 10);
+assume(r >= -10);
+assume(r <= 10);
+
+// initial bounds (@init)
+assume(a >= 0.1);
+assume(a <= 10);
+assume(x >= -10);
+assume(x <= 10);
+assume(r >= 0);
+assume(r <= 0);
+
+x = (0.5 * a);
+assume(x >= -10);
+assume(x <= 10);
+r = 0;
+assume(r >= -10);
+assume(r <= 10);
+while (x > r) {
+  x = (x - r);
+  assume(x >= -10);
+  assume(x <= 10);
+  r = (r + 1);
+  assume(r >= -10);
+  assume(r <= 10);
+}
+
+print();
